@@ -1,0 +1,13 @@
+package com.unimag.DTO;
+
+import com.unimag.entidades.Cabin;
+
+import java.io.Serializable;
+import java.math.BigDecimal;
+
+public class BookingItemDTO {
+
+    public record bookingItemCreateRequest(BigDecimal price, Integer segmentOrder, Cabin cabin, Long bookingId, Long flightId) implements Serializable {}
+    public record bookingItemUpdateRequest(Long bookingItemsId,BigDecimal price, Integer segmentOrder, Cabin cabin, Long bookingId, Long flightId) implements Serializable{}
+    public record bookingItemReponse(String number) implements Serializable {}
+}
