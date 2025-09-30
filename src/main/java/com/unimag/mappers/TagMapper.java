@@ -1,6 +1,6 @@
 package com.unimag.mappers;
 
-import com.unimag.DTO.TagDTO;
+import com.unimag.DTO.TagDTO.*;
 import com.unimag.entidades.Flight;
 import com.unimag.entidades.Tag;
 import com.unimag.repository.FlightRepository;
@@ -16,12 +16,12 @@ public class TagMapper {
     private FlightRepository flightRepository;
     private TagRepository tagRepository;
 
-    public Tag toEntity(TagDTO.tagCreateRequest createRequest) {
+    public static Tag toEntity(tagCreateRequest createRequest) {
         Tag tag = Tag.builder().name(createRequest.name()).flights(getSetFlightsWithID(createRequest.flightIds())).build();
         return tag;
     }
 
-    public Tag updateRequest(TagDTO.tagUpdateRequest updateRequest) {
+    public static Tag update(tagUpdateRequest updateRequest) {
         if (updateRequest == null) {
             return null;
         }
@@ -30,14 +30,14 @@ public class TagMapper {
             foundTag.setName(updateRequest.name());
         }
         if (updateRequest.flightIds() != null) {
-            foundTag.setFlights(getSetFlightsWithID(updateRequest().getFlights()));
+            foundTag.setFlights(getSetFlightsWithID(updateRequest.flightIds()));
         }
         return foundTag;
     }
     // Se termina cuando se tenga toDTO de flight
-    public TagDTO.tagResponse toDTO(Long tagId){
+    public tagResponse toDTO(Long tagId){
         Tag foundTag = tagRepository.findById(tagId).orElseThrow(() -> new EntityNotFoundException("Tag con id: " + tagId + " no encontrado"));
-        return new TagDTO.tagResponse(foundTag.getId(), foundTag.getName(), foundTag.getFlights();
+        return new tagResponse(foundTag.getId(), foundTag.getName(), foundTag.getFlights();
     }
 
     private Set<Flight> getSetFlightsWithID(Set<Long> flightsIds) {

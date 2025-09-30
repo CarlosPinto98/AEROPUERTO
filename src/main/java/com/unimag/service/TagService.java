@@ -1,14 +1,14 @@
 package com.unimag.service;
 
-import com.unimag.DTO.TagDTO;
+import com.unimag.DTO.TagDTO.*;
 
 import java.util.List;
 
 public interface TagService {
 
-    TagDTO.tagResponse create(TagDTO.tagCreateRequest request);
-    TagDTO.tagResponse  get(Long id);
-    List<TagDTO.tagResponse > List();
-    TagDTO.tagResponse update(Long id, TagDTO.tagUpdateRequest request);
+    tagResponse create(tagCreateRequest request);
+    tagResponse  get(Long id);
+    List<tagResponse > List();
+    tagResponse update(Long id, tagUpdateRequest request);
     void delete(Long id);
 }

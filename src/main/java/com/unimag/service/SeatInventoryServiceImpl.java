@@ -1,6 +1,6 @@
 package com.unimag.service;
 
-import com.unimag.DTO.SeatInventoryDTO;
+import com.unimag.DTO.SeatInventoryDTO.*;
 import com.unimag.entidades.Flight;
 import com.unimag.entidades.SeatInventory;
 import com.unimag.mappers.SeatlInventoryMapper;
@@ -23,7 +23,7 @@ public class SeatInventoryServiceImpl  implements SeatIventoryService {
     private final SeatInventoryRepository seatInventoryRepository;
 
     @Override
-    public SeatInventoryDTO.seatInventoryDtoResponse create(Flight flight, SeatInventoryDTO.seatInventoryCreateRequest inventoryCreateRequest) {
+    public seatInventoryDtoResponse create(Flight flight, seatInventoryCreateRequest inventoryCreateRequest) {
         SeatInventory seatInventory = SeatlInventoryMapper.toEntity(inventoryCreateRequest);
         seatInventory.setFlight(flight);
         seatInventoryRepository.save(seatInventory);
@@ -31,7 +31,7 @@ public class SeatInventoryServiceImpl  implements SeatIventoryService {
     }
 
     @Override
-    public SeatInventoryDTO.seatInventoryDtoResponse find(Long id) {
+    public seatInventoryDtoResponse find(Long id) {
         var s = findSeatInventoryObject(id);
         return SeatlInventoryMapper.toDTO(s);
     }
@@ -46,7 +46,7 @@ public class SeatInventoryServiceImpl  implements SeatIventoryService {
     }
 
     @Override
-    public SeatInventoryDTO.seatInventoryDtoResponse update(Long id, SeatInventoryDTO.seatInventoryUpdateRequest updateRequest) {
+    public seatInventoryDtoResponse update(Long id, seatInventoryUpdateRequest updateRequest) {
         var seatInventory = findSeatInventoryObject(id);
         SeatlInventoryMapper.path(seatInventory, updateRequest);
         seatInventoryRepository.save(seatInventory);
@@ -54,14 +54,14 @@ public class SeatInventoryServiceImpl  implements SeatIventoryService {
     }
 
     @Override
-    public SeatInventoryDTO.seatInventoryDtoResponse update(SeatInventory entity, SeatInventoryDTO.seatInventoryUpdateRequest updateRequest) {
+    public seatInventoryDtoResponse update(SeatInventory entity, seatInventoryUpdateRequest updateRequest) {
         SeatlInventoryMapper.path(entity, updateRequest);
         seatInventoryRepository.save(entity);
         return SeatlInventoryMapper.toDTO(entity);
     }
 
     @Override
-    public List<SeatInventoryDTO.seatInventoryDtoResponse> findAll() {
+    public List<seatInventoryDtoResponse> findAll() {
         return seatInventoryRepository.findAll().stream().map(SeatlInventoryMapper::toDTO).toList();
     }
 

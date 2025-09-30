@@ -1,21 +1,21 @@
 package com.unimag.mappers;
 
 import com.unimag.DTO.PassengerDTO;
+import com.unimag.DTO.PassengerDTO.*;
 import com.unimag.entidades.Passenger;
-import com.unimag.repository.PassengerRepository;
 import jakarta.persistence.EntityNotFoundException;
 
 public class PassengerMapper {
 
-    PassengerRepository passengerRepository;
-    public Passenger toEntity(PassengerDTO.passengerCreateRequest request) {
+
+    public static Passenger toEntity(passengerCreateRequest request) {
         if (request == null)
             return null;
 
         Passenger passenger = Passenger.builder().fullName(request.fullName()).email(request.email()).build();
         return passenger;
     }
-    public Passenger updateRequest(PassengerDTO.passengerUpdateRequest request) {
+    public static Passenger update(passengerUpdateRequest request) {
         if (request == null)
             return null;
         Passenger foundPassenger = passengerRepository.findById(request.id()).orElseThrow(()-> new EntityNotFoundException("Passenger not found with id: " + request.id()));
@@ -26,7 +26,7 @@ public class PassengerMapper {
         return foundPassenger;
     }
 
-    public PassengerDTO.passengerResponse toDTO(long id) {
+    public static passengerResponse toDTO(long id) {
         Passenger foundPassenger = passengerRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Passenger not found"));
         return new PassengerDTO.passengerResponse(foundPassenger.getFullName(), foundPassenger.getEmail());
 

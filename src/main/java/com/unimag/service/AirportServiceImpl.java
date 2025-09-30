@@ -1,6 +1,6 @@
 package com.unimag.service;
 
-import com.unimag.DTO.AirportDTO;
+import com.unimag.DTO.AirportDTO.*;
 import com.unimag.entidades.Airport;
 import com.unimag.exception.NotFoundException;
 import com.unimag.mappers.AirportMapper;
@@ -21,41 +21,41 @@ public class AirportServiceImpl implements AirportService {
     private final AirportRepository repository;
 
     @Override
-    public AirportDTO.AirportResponse create(AirportDTO.AirportCreateRequest request) {
+    public AirportResponse create(AirportCreateRequest request) {
         Airport airportSave = repository.save(AirportMapper.toEntity(request));
-        return AirportMapper.ToResponse(airportSave);
+        return AirportMapper.toResponse(airportSave);
     }
 
     @Override
-    public AirportDTO.AirportResponse get(Long id) {
+    public AirportResponse get(Long id) {
         return repository.findById(id)
-                .map(AirportMapper::ToResponse)
+                .map(AirportMapper::toResponse)
                 .orElseThrow(() -> new NotFoundException("Airport %d not found".formatted(id)));
     }
 
     @Override
-    public AirportDTO.AirportResponse get(String code) {
+    public AirportResponse get(String code) {
         return repository.findByCode(code)
-                .map(AirportMapper::ToResponse)
+                .map(AirportMapper::toResponse)
                 .orElseThrow(() -> new NotFoundException("Airport %s not found".formatted(code)));
     }
 
     @Override
-    public List<AirportDTO.AirportResponse> list() {
+    public List<AirportResponse> list() {
         return repository.findAll()
-                .stream().map(AirportMapper::ToResponse)
+                .stream().map(AirportMapper::toResponse)
                 .collect(Collectors.toList());
     }
 
     @Override
-    public List<AirportDTO.AirportResponse> list(String code) {
+    public List<AirportResponse> list(String code) {
         return repository.findAll()
-                .stream().map(AirportMapper::ToResponse)
+                .stream().map(AirportMapper::toResponse)
                 .collect(Collectors.toList());
     }
 
     @Override
-    public AirportDTO.AirportResponse update(Long id, AirportDTO.AirportUpdateRequest request) {
+    public AirportResponse update(Long id, AirportUpdateRequest request) {
         Airport airport = repository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Airport %d not found".formatted(id)));
         // Actualizar campos si no son nulos
@@ -64,7 +64,7 @@ public class AirportServiceImpl implements AirportService {
         if (request.city() != null) airport.setCity(request.city());
 
         Airport updated = repository.save(airport);
-        return AirportMapper.ToResponse(updated);
+        return AirportMapper.toResponse(updated);
 
     }
 
