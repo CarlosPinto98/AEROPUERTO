@@ -1,56 +1,25 @@
 package com.unimag.mappers;
 
-import com.unimag.DTO.BookingDTO.*;
+
+import com.unimag.DTO.BookingDTO;
 import com.unimag.entidades.Booking;
-import com.unimag.entidades.BookingItem;
-import com.unimag.entidades.Passenger;
-import jakarta.persistence.EntityNotFoundException;
+import org.mapstruct.BeanMapping;
+import org.mapstruct.Mapper;
+import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 
 
-
-public class BookingMapper {
-
-
-    public  static Booking toEntity(bookingCreateRequest request) {
-        Passenger foundPassenger = passengerRepository.findById(request.passengerId()).orElseThrow(() -> new EntityNotFoundException("Passenger not found"));
-        Booking booking = Booking.builder().passenger(foundPassenger).build();
-        return booking;
-    }
-
-    public static bookingResponse toDTO(long id) {
-//        Booking booking = bookingRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Booking not found"));
-//
-//        return new bookingResponse(
-//                booking.getId(),
-//                booking.getCreatedAt(),
-//                PassengerMapper.toDTO(id));
-        Booking booking =  bobookingRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("Booking not found with ID: " + id));
-
-        PassengerResponse passengerDTO = PassengerMapper.toDTO(booking.getPassenger());
-
-        return new bookingResponse(
-                booking.getId(),
-                booking.getCreatedAt(),
-                passengerDTO
-        );
-
-    }
+@Mapper(componentModel = "spring")
+public interface BookingMapper {
 
 
-    public static bookingResponse toResponse(BookingItem bookingItem) {
-        Long bookingId =bookingItem.getBooking() != null ? bookingItem.getBooking().getId() : null;
-        Long flightId = bookingItem.getFlight() != null ? bookingItem.getFlight().getId() : null;
+    BookingDTO toDTO(Booking booking);
 
-        return new bookingResponse((
-                bookingItem.getId(),
-                bookingId,
-                bookingItem.getPrice(),
-                bookingItem.getSegmentOrder(),
-                flightId
-        );
+    Booking toEntity(BookingDTO bookingDTO);
 
-    }
+    BookingDTO.bookingResponse toResponse(Booking booking);
 
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    void updateEntityFromDTO(BookingDTO bookingDTO, @MappingTarget Booking booking);
 
 }

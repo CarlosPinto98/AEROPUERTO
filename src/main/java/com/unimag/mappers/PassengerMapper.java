@@ -1,35 +1,23 @@
 package com.unimag.mappers;
 
+
 import com.unimag.DTO.PassengerDTO;
-import com.unimag.DTO.PassengerDTO.*;
 import com.unimag.entidades.Passenger;
-import jakarta.persistence.EntityNotFoundException;
+import org.mapstruct.BeanMapping;
+import org.mapstruct.Mapper;
+import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 
-public class PassengerMapper {
+@Mapper(componentModel = "spring")
+public interface PassengerMapper {
 
+    PassengerDTO toDTO(PassengerDTO profile);
 
-    public static Passenger toEntity(passengerCreateRequest request) {
-        if (request == null)
-            return null;
-
-        Passenger passenger = Passenger.builder().fullName(request.fullName()).email(request.email()).build();
-        return passenger;
-    }
-    public static Passenger update(passengerUpdateRequest request) {
-        if (request == null)
-            return null;
-        Passenger foundPassenger = passengerRepository.findById(request.id()).orElseThrow(()-> new EntityNotFoundException("Passenger not found with id: " + request.id()));
-        if (request.email()!=null)
-            foundPassenger.setEmail(request.email());
-        if (request.fullName()!=null)
-            foundPassenger.setFullName(request.fullName());
-        return foundPassenger;
-    }
-
-    public static passengerResponse toDTO(long id) {
-        Passenger foundPassenger = passengerRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Passenger not found"));
-        return new PassengerDTO.passengerResponse(foundPassenger.getFullName(), foundPassenger.getEmail());
+    Passenger toEntity(PassengerDTO.passengerProfileDto profile);
+    PassengerDTO.passengerResponse toResponse(Passenger passenger);
+   PassengerDTO.passengerResponse toResponseBasic(Passenger passenger);
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    void updateEntityFromDTO(PassengerDTO passengerDTO, @MappingTarget Passenger passenger);
 
 
-    }
 }

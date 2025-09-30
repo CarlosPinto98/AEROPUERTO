@@ -1,62 +1,29 @@
 package com.unimag.mappers;
 
+
+
 import com.unimag.DTO.SeatInventoryDTO;
-import com.unimag.entidades.Flight;
+import com.unimag.entidades.PassengerProfile;
 import com.unimag.entidades.SeatInventory;
-
-import com.unimag.repository.FlightRepository;
-import com.unimag.repository.SeatInventoryRepository;
-
-import jakarta.persistence.EntityNotFoundException;
-import org.springframework.stereotype.Component;
-
-@Component
-public class SeatlInventoryMapper {
+import org.mapstruct.BeanMapping;
+import org.mapstruct.Mapper;
+import org.mapstruct.MappingTarget;
+import org.mapstruct.NullValuePropertyMappingStrategy;
 
 
-    private SeatInventoryRepository seatInventoryRepository;
-    private FlightRepository flightRepository;
+
+@Mapper(componentModel = "spring")
+public interface SeatlInventoryMapper {
 
 
-    public static SeatInventory toEntity(SeatInventoryDTO.seatInventoryCreateRequest createRequest){
-        return SeatInventory.builder().totalSeats(createRequest.totalSeats()).availableSeats(createRequest.availableSeats()).cabin(createRequest.cabin()).build();
-    }
+    SeatInventoryDTO toDTO(SeatInventory seatInventory);
 
 
-    public static void path(SeatInventory entity,SeatInventoryDTO.seatInventoryUpdateRequest updateRequest){
-        if (updateRequest.totalSeats() != null){
-            entity.setTotalSeats(updateRequest.totalSeats());
-        }
-        if (updateRequest.availableSeats() != null){
-            entity.setAvailableSeats(updateRequest.availableSeats());
-        }
-        if (updateRequest.cabin() != null){
-            entity.setCabin(updateRequest.cabin());
-        }
+    SeatInventory toEntity(SeatInventoryDTO.seatInventoryCreateRequest createRequest);
 
-    }
-
-
-    public SeatInventory toUpdatedEntity(SeatInventoryDTO.seatInventoryUpdateRequest request) {
-        if (request == null) return null;
-
-        SeatInventory existingInventory = seatInventoryRepository.findById(request.seatInventoryId())
-                .orElseThrow(() -> new EntityNotFoundException("SeatInventory con id: " + request.seatInventoryId() + " no encontrado"));
-
-        Flight flight = flightRepository.findById(request.flightID())
-                .orElseThrow(() -> new EntityNotFoundException("Vuelo con id: " + request.flightID() + " no encontrado"));
-
-        existingInventory.setTotalSeats(request.totalSeats());
-        existingInventory.setAvailableSeats(request.availableSeats());
-        existingInventory.setCabin(request.cabin());
-        existingInventory.setFlight(flight);
-
-        return existingInventory;
-    }
-
-    public static SeatInventoryDTO.seatInventoryDtoResponse toDTO(SeatInventory entity){
-        return new SeatInventoryDTO.seatInventoryDtoResponse(entity.getId(), entity.getTotalSeats(), entity.getAvailableSeats(), entity.getCabin(), entity.getFlight().getNumber());
-    }
+    SeatInventoryDTO.seatInventoryDtoResponse toResponse(PassengerProfile profile);
+    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+    void updateEntityFromDTO(SeatInventoryDTO seatInventoryDTO, @MappingTarget SeatInventory seatInventory);
 
 
 }
