@@ -6,5 +6,7 @@ public class AirportDTO {
 
     public record AirportCreateRequest(String name, String code, String city) implements Serializable {}
     public record AirportUpdateRequest(String name, String code, String city) implements Serializable {}
-    public record AirportResponse(Long id, String name, String code, String city) implements Serializable {}
+    public record AirportResponse(Long id, String name, String code, String city, Object o, Object object) implements Serializable {
+
+    }
 }

@@ -1,21 +1,17 @@
 package com.unimag.service;
 
-import com.unimag.DTO.BookingDTO;
+
+import com.unimag.DTO.BookingItemDTO;
 import com.unimag.entidades.BookingItem;
-import com.unimag.entidades.Passenger;
-import jakarta.transaction.Transactional;
-import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 
-@Service
-@RequiredArgsConstructor
-@Transactional
+public interface BookingItemService  {
 
-public class BookingItemService implements  {
-
+    BookingItemDTO create(BookingItemDTO.bookingItemCreateRequest bookingItemCreateRequest);
+    BookingItemDTO update(BookingItem bookingItem, BookingItemDTO.bookingItemUpdateRequest bookingItemUpdateRequest);
+    void delete(Long id);
+    BookingItem findBookingItem(Long id);
+    List<BookingItemDTO> findAll();
 }

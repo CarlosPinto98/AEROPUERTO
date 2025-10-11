@@ -70,4 +70,10 @@ public class Flight {
         tag.getFlights().add(this);
     }
 
+    public void clearTags() {
+        if (this.tags != null) {
+            this.tags.forEach(tag -> tag.getFlights().remove(this));
+            this.tags.clear();
+        }
+    }
 }

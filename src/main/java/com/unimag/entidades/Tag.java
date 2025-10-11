@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Data
@@ -28,4 +29,10 @@ public class Tag {
     @ManyToMany(mappedBy = "tags", targetEntity = Flight.class)
     private Set<Flight> flights;
 
+    public void  addFlight(Flight flight) {
+        if (this.flights == null) {
+            this.flights = new HashSet<>();
+        }
+        this.flights.add(flight);
+    }
 }

@@ -4,19 +4,19 @@ import com.unimag.DTO.TagDTO;
 
 import com.unimag.entidades.Tag;
 
-import org.mapstruct.BeanMapping;
-import org.mapstruct.Mapper;
-import org.mapstruct.MappingTarget;
-import org.mapstruct.NullValuePropertyMappingStrategy;
+import org.mapstruct.*;
 
 
 @Mapper(componentModel = "spring")
 public interface TagMapper {
 
     TagDTO.tagResponse toResponse(Tag tag);
-    Tag toEntity(TagDTO.tagCreateRequest request);
+    Tag toEntity(TagDTO.tagCreateRequest createRequest);
 
-    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    void updateEntityFromDTO(TagDTO tagDTO, @MappingTarget Tag tag);
+    @Mapping(target = "tagId", source = "id")
+    TagDTO.tagResponse toDTO(Tag entity);
+
+    void updateRequest(TagDTO.tagUpdateRequest updateRequest, @MappingTarget Tag tag);
+    void updateEntity(TagDTO tagDTO, @MappingTarget Tag tag);
 
 }

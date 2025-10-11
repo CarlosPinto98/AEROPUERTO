@@ -3,23 +3,23 @@ package com.unimag.mappers;
 
 import com.unimag.DTO.BookingDTO;
 import com.unimag.entidades.Booking;
-import org.mapstruct.BeanMapping;
-import org.mapstruct.Mapper;
-import org.mapstruct.MappingTarget;
-import org.mapstruct.NullValuePropertyMappingStrategy;
+import org.mapstruct.*;
 
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = {PassengerMapper.class, BookingItemMapper.class})
 public interface BookingMapper {
 
 
+    @Mapping(target = "bookingItems", source = "items")
     BookingDTO toDTO(Booking booking);
 
-    Booking toEntity(BookingDTO bookingDTO);
+    @Mapping(target = "passenger", ignore = true)
+    @Mapping(target = "items", ignore = true)
+    Booking toEntity(BookingDTO.BookingCreateRequest bookingDTO);
 
     BookingDTO.bookingResponse toResponse(Booking booking);
 
-    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    void updateEntityFromDTO(BookingDTO bookingDTO, @MappingTarget Booking booking);
+
+    void updateEntity(BookingDTO bookingDTO, @MappingTarget Booking booking);
 
 }

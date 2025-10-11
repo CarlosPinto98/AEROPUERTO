@@ -2,30 +2,43 @@ package com.unimag.mappers;
 
 import com.unimag.DTO.BookingItemDTO;
 
+import com.unimag.entidades.Booking;
 import com.unimag.entidades.BookingItem;
 import com.unimag.entidades.Flight;
 
-import org.mapstruct.BeanMapping;
-import org.mapstruct.Mapper;
-import org.mapstruct.MappingTarget;
-import org.mapstruct.NullValuePropertyMappingStrategy;
-
+import org.mapstruct.*;
 
 
 @Mapper(componentModel = "spring")
 public interface BookingItemMapper {
 
-    // Convierte entidad BookingItem a DTO BookingItemDTO
 
     BookingItemDTO.bookingItemReponse toResponse(BookingItem item);
+
+    @Mapping(target = "bookingId", source = "booking")
+    @Mapping(target = "flight", source = "flight")
     BookingItemDTO toDTO(BookingItem bookingItem);
 
-    // Convierte DTO BookingItemDTO a entidad BookingItem
-    BookingItem toEntity(BookingItemDTO.bookingItemCreateRequest request, Flight flight);
 
-    // Actualiza entidad BookingItem con datos del DTO sin sobreescribir campos nulos
-    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    void updateEntityFromDTO(BookingItemDTO bookingItemDTO, @MappingTarget BookingItem bookingItem);
+    @Mapping(target = "booking", ignore = true)
+    @Mapping(target = "flight", ignore = true)
+    BookingItem toEntity(BookingItemDTO.bookingItemCreateRequest createRequest);
+
+
+    default Long mapBookingToId(Booking booking) {
+        if (booking == null) {
+            return null;
+        }
+        return booking.getId();
+    }
+    default Long mapFlightToId(Flight flight) {
+        if (flight == null) {return null;}
+        return flight.getId();
+    }
+
+    @Mapping(target = "booking", ignore = true)
+    @Mapping(target = "flight", ignore = true)
+    void updateEntity(BookingItemDTO.bookingItemUpdateRequest bookingItemDTO, @MappingTarget BookingItem entity);
 
 
 

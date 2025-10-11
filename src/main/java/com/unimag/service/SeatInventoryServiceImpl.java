@@ -1,13 +1,16 @@
 package com.unimag.service;
 
+import com.unimag.DTO.SeatInventoryDTO;
 import com.unimag.DTO.SeatInventoryDTO.*;
-import com.unimag.entidades.Flight;
 import com.unimag.entidades.SeatInventory;
 import com.unimag.mappers.SeatlInventoryMapper;
 import com.unimag.repository.SeatInventoryRepository;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -15,26 +18,31 @@ import java.util.List;
 
 
 @Component
-@AllArgsConstructor
 @Transactional
+@AllArgsConstructor
 
 public class SeatInventoryServiceImpl  implements SeatIventoryService {
+    @Override
+    public seatInventoryResponse get(Long id) {
+        return null;
+    }
 
+    @Override
+    public Page<seatInventoryResponse> list(Pageable pageable) {
+        return null;
+    }
+
+    private final SeatlInventoryMapper seatInventoryMapper;
     private final SeatInventoryRepository seatInventoryRepository;
 
-    @Override
-    public seatInventoryDtoResponse create(Flight flight, seatInventoryCreateRequest inventoryCreateRequest) {
-        SeatInventory seatInventory = SeatlInventoryMapper.toEntity(inventoryCreateRequest);
-        seatInventory.setFlight(flight);
-        seatInventoryRepository.save(seatInventory);
-        return SeatlInventoryMapper.toDTO(seatInventory);
-    }
 
     @Override
-    public seatInventoryDtoResponse find(Long id) {
-        var s = findSeatInventoryObject(id);
-        return SeatlInventoryMapper.toDTO(s);
+    public seatInventoryResponse create(@Valid seatInventoryResponse inventoryCreateRequest) {
+        SeatInventory seatInventory = seatInventoryMapper.toEntity(inventoryCreateRequest);
+        seatInventoryRepository.save(seatInventory);
+        return seatInventoryMapper.toDTO(seatInventory);
     }
+
 
     @Override
     public SeatInventory findSeatInventoryObject(Long id) {
@@ -46,23 +54,22 @@ public class SeatInventoryServiceImpl  implements SeatIventoryService {
     }
 
     @Override
-    public seatInventoryDtoResponse update(Long id, seatInventoryUpdateRequest updateRequest) {
+    @Transactional
+    public SeatInventoryDTO.seatInventoryResponse update(Long id, @Valid seatInventoryRequest updateRequest) {
         var seatInventory = findSeatInventoryObject(id);
-        SeatlInventoryMapper.path(seatInventory, updateRequest);
-        seatInventoryRepository.save(seatInventory);
-        return SeatlInventoryMapper.toDTO(seatInventory);
+        seatInventoryMapper.updateEntity(updateRequest,seatInventory);
+        return seatInventoryMapper.toDTO(seatInventory);
     }
 
     @Override
-    public seatInventoryDtoResponse update(SeatInventory entity, seatInventoryUpdateRequest updateRequest) {
-        SeatlInventoryMapper.path(entity, updateRequest);
-        seatInventoryRepository.save(entity);
-        return SeatlInventoryMapper.toDTO(entity);
+    @Transactional
+    public seatInventoryResponse update(SeatInventory entity, seatInventoryUpdateRequest updateRequest) {
+        seatInventoryMapper.updateEntity(updateRequest, entity);
+        return seatInventoryMapper.toDTO(entity);
     }
 
-    @Override
-    public List<seatInventoryDtoResponse> findAll() {
-        return seatInventoryRepository.findAll().stream().map(SeatlInventoryMapper::toDTO).toList();
+    public List<SeatInventoryDTO.seatInventoryResponse> findAll() {
+        return seatInventoryRepository.findAll().stream().map(seatInventoryMapper::toDTO).toList();
     }
 
     @Override

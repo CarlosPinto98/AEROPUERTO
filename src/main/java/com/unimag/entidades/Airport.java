@@ -2,6 +2,7 @@ package com.unimag.entidades;
 
 import lombok.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.*;
@@ -34,5 +35,19 @@ public class Airport {
 
     @OneToMany(mappedBy = "destinationAirport")
     private List<Flight> destinationFlights;
+
+    public void addFlightOrigin(Flight flight) {
+        if (this.originFlights == null) {
+            this.originFlights = new ArrayList<>();
+        }
+        originFlights.add(flight);
+    }
+
+    public void addFlightDestination(Flight flight) {
+        if (this.destinationFlights == null) {
+            this.destinationFlights = new ArrayList<>();
+        }
+        destinationFlights.add(flight);
+    }
 
 }

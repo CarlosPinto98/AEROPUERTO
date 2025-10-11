@@ -1,15 +1,18 @@
 package com.unimag.service;
 
 import com.unimag.DTO.AirlineDTO.*;
-import org.springframework.data.domain.Page;
+import com.unimag.DTO.AirportDTO;
+import com.unimag.entidades.Airline;
 import org.springframework.data.domain.Pageable;
+
+import java.util.List;
 
 public interface AirlineService {
 
-    airlineUpdateRequest create(airlineCreateRequest request);
-    airlineUpdateRequest get(Long id);
-    airlineUpdateRequest getByCode(Long code);
-    Page<airlineUpdateRequest> lis(Pageable pageable);
-    airlineUpdateRequest update(Long id, airlineUpdateRequest request);
+    AirportDTO.AirportResponse create(airlineCreateRequest request);
+    AirportDTO.AirportResponse get(Long id);
+    Airline getByCode(Long code);
+    List<AirportDTO.AirportResponse> lis(Pageable pageable);
+    AirportDTO.AirportResponse update(Long id, airlineUpdateRequest request);
     void delete(Long id);
 }

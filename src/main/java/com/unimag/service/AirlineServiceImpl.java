@@ -1,16 +1,20 @@
 package com.unimag.service;
 
 import com.unimag.DTO.AirlineDTO.*;
+import com.unimag.DTO.AirportDTO;
 import com.unimag.entidades.Airline;
-import com.unimag.exception.NotFoundException;
+import com.unimag.entidades.Airport;
 import com.unimag.repository.AirlineRepository;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import com.unimag.mappers.ArlineMapper;
 
+import java.util.List;
+
+import static org.springframework.data.jpa.domain.AbstractPersistable_.id;
 
 
 @Service
@@ -19,49 +23,47 @@ import com.unimag.mappers.ArlineMapper;
 
 public class AirlineServiceImpl implements AirlineService {
 
-    private  final AirlineRepository repository;
+    private  final AirlineRepository airlineRepository;
+    private final ArlineMapper Mapper;
 
     @Override
-    public airlineUpdateRequest create(airlineCreateRequest request) {
-        Airline airlineSave = repository.save(ArlineMapper.toEntity(request));
-        return ArlineMapper.ToResponse(airlineSave);
+    public AirportDTO.AirportResponse create(airlineCreateRequest request) {
+        Airport entity = Mapper.toEntity(request);
+        Airline saved = airlineRepository.save(null);
+        return Mapper.toDTO(saved);
+
     }
 
     @Override
-    public airlineUpdateRequest get(Long id) {
-        return repository.findById(id)
-                .map(ArlineMapper::ToResponse)
-                .orElseThrow(() -> new NotFoundException("Airline %d not found".formatted(id)));
+    public AirportDTO.AirportResponse get(Long id) {
+        return Mapper.toDTO(getByCode(id));
     }
 
     @Override
-    public airlineUpdateRequest getByCode(Long code) {
-        return repository.findById(code)
-                .map(ArlineMapper::ToResponse)
-                .orElseThrow(() -> new NotFoundException("Airline %s not found".formatted(code)));
+    public Airline getByCode(Long code) {
+        return airlineRepository.findById(code).orElseThrow(()-> new EntityNotFoundException("Airline with id " + id + " not found"));
     }
 
     @Override
-    public Page<airlineUpdateRequest> lis(Pageable pageable) {
-        return repository.findAll(pageable)
-                .map(ArlineMapper::ToResponse);
+    public List<AirportDTO.AirportResponse> lis(Pageable pageable) {
+        return airlineRepository.findAll().stream().map(Mapper::toDTO).toList();
     }
 
     @Override
-    public airlineUpdateRequest update(Long id, airlineUpdateRequest request) {
-        Airline airline = repository.findById(id)
-                .orElseThrow( () -> new NotFoundException("Airline %d not found".formatted(id)));
+    public AirportDTO.AirportResponse update(Long id, airlineUpdateRequest request) {
+        Airline entity = airlineRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Airline not found"));
 
-        if (request.name() != null) airline.setName(request.name());
-        if (request.code() != null) airline.setCode(request.code());
+        Mapper.updateEntity(entity, request);
+        Airline updated = airlineRepository.save(entity);
 
-        Airline update = repository.save(airline);
-        return ArlineMapper.ToResponse(update);
+        return Mapper.toDTO(updated);
+
     }
 
     @Override
     public void delete(Long id) {
-        repository.deleteById(id);
+        airlineRepository.deleteById(id);
     }
 
 }

@@ -25,7 +25,7 @@ public class Booking {
 
 
     @ManyToOne(targetEntity = Passenger.class)
-    @JoinColumn(name = "passengeId")
+    @JoinColumn(name = "passengerId")
     private Passenger passenger;
 
     @OneToMany(mappedBy = "booking",targetEntity = BookingItem.class)

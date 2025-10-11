@@ -2,6 +2,7 @@ package com.unimag.entidades;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.springframework.data.domain.Range;
 
 @Data
 @Setter
@@ -25,4 +26,6 @@ public class SeatInventory {
     @ManyToOne(targetEntity = Flight.class)
     @JoinColumn(name = "flightId")
     private Flight flight;
+
+
 }

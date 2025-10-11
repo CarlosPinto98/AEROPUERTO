@@ -1,16 +1,18 @@
 package com.unimag.service;
 
+import com.unimag.DTO.AirlineDTO;
 import com.unimag.DTO.AirportDTO.*;
+import com.unimag.entidades.Airline;
 
 import java.util.List;
 
 public interface AirportService {
 
-    AirportResponse create(AirportCreateRequest request);
-    AirportResponse get(Long id);
+    AirlineDTO.airlineResponse create(AirportCreateRequest request);
+    AirlineDTO.airlineResponse get(Long id);
     AirportResponse get(String code);
     List<AirportResponse> list();
     List<AirportResponse> list(String code);
-    AirportResponse update(Long id, AirportUpdateRequest request);
+    AirlineDTO.airlineResponse update(Long id, Airline request);
     void delete(Long id);
 }

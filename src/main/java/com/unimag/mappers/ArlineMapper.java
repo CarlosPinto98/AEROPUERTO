@@ -1,22 +1,32 @@
 package com.unimag.mappers;
 
 import com.unimag.DTO.AirlineDTO;
-
+import com.unimag.DTO.AirportDTO;
 import com.unimag.entidades.Airline;
-import org.mapstruct.BeanMapping;
-import org.mapstruct.Mapper;
-import org.mapstruct.MappingTarget;
-import org.mapstruct.NullValuePropertyMappingStrategy;
+import com.unimag.entidades.Airport;
+import org.springframework.web.bind.annotation.Mapping;
 
 
-
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring",uses = {FlightMapper.class})
 public interface ArlineMapper {
 
 
-    AirlineDTO airlineToAirlineDTO(Airline airline); // Convierte Airline a AirlineDTO
-    Airline airlineDTOToAirline(AirlineDTO airlineDTO); // Convierte AirlineDTO a Airline
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "flightsOrigin", ignore = true)
+    @Mapping(target = "flightsDestination", ignore = true)
+    Airport toEntity(AirlineDTO.airlineCreateRequest request);
 
-    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    Void updateEntityFromRequest(AirlineDTO.airlineCreateRequest request, @MappingTarget Airline entity);
+    AirportDTO.AirportResponse toDTO(Airline entity);
+
+
+    @Mapping(target = "flightsOrigin", ignore = true)
+    @Mapping(target = "flightsDestination", ignore = true)
+    AirportDTO.AirportResponse toDTOSimple(Airport entity);
+
+    //AirportFlightView toFlightView(Airport airport);//lo uda mapstruct automaticamente en flight
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "flightsOrigin", ignore = true)
+    @Mapping(target = "flightsDestination", ignore = true)
+    Void updateEntity(Airline request, @MappingTarget AirlineDTO.airlineUpdateRequest entity);
 }

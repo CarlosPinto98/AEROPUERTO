@@ -3,21 +3,25 @@ package com.unimag.mappers;
 
 import com.unimag.DTO.PassengerDTO;
 import com.unimag.entidades.Passenger;
-import org.mapstruct.BeanMapping;
-import org.mapstruct.Mapper;
-import org.mapstruct.MappingTarget;
-import org.mapstruct.NullValuePropertyMappingStrategy;
+import org.mapstruct.*;
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = {PassengerProfileMapper.class})
 public interface PassengerMapper {
 
     PassengerDTO toDTO(PassengerDTO profile);
 
-    Passenger toEntity(PassengerDTO.passengerProfileDto profile);
+    @Mapping(target = "profile", ignore = true)
+    @Mapping(target = "id", ignore = true)
+    Passenger toEntity(PassengerDTO.passengerCreateRequest passengerCreateRequest);
+
     PassengerDTO.passengerResponse toResponse(Passenger passenger);
-   PassengerDTO.passengerResponse toResponseBasic(Passenger passenger);
-    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    void updateEntityFromDTO(PassengerDTO passengerDTO, @MappingTarget Passenger passenger);
+
+    @Mapping(target ="passengerProfile" ,source = "profile")
+    PassengerDTO.passengerResponse toDTO(Passenger entity);
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "profile", ignore = true)
+    void updateEntity( @MappingTarget Passenger passenger, PassengerDTO.passengerUpdateRequest updateRequest);
 
 
 }

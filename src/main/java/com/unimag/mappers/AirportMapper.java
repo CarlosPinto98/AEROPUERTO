@@ -1,21 +1,28 @@
 package com.unimag.mappers;
 
+import com.unimag.DTO.AirlineDTO;
 import com.unimag.DTO.AirportDTO;
 
 import com.unimag.entidades.Airline;
 
-import org.mapstruct.BeanMapping;
-import org.mapstruct.Mapper;
-import org.mapstruct.MappingTarget;
-import org.mapstruct.NullValuePropertyMappingStrategy;
+import com.unimag.entidades.Airport;
+import org.mapstruct.*;
 
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring",uses = FlightMapper.class)
 public interface AirportMapper {
-    AirportDTO.AirportResponse toResponse(Airline airline);
+    static AirportDTO.AirportResponse toResponse(Airport airline);
+
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "flights", ignore = true)
     Airline toEntity(AirportDTO.AirportCreateRequest request);
 
-    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    Void updateEntityFromRequest(AirportDTO.AirportCreateRequest request, @MappingTarget Airline entity);
+
+    AirlineDTO.airlineResponse toDTO(Airport airline);
+
+    //airlineFlightView toFlightView(Airline airline);
+
+    @Mapping(target = "flights", ignore = true)
+    Void updateEntity(@MappingTarget Airline entity, Airport request);
 
 }

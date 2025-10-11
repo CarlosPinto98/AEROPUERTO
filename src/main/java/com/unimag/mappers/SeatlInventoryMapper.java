@@ -3,27 +3,36 @@ package com.unimag.mappers;
 
 
 import com.unimag.DTO.SeatInventoryDTO;
-import com.unimag.entidades.PassengerProfile;
+import com.unimag.entidades.Flight;
 import com.unimag.entidades.SeatInventory;
-import org.mapstruct.BeanMapping;
-import org.mapstruct.Mapper;
-import org.mapstruct.MappingTarget;
-import org.mapstruct.NullValuePropertyMappingStrategy;
+import jakarta.validation.Valid;
 
+import org.springframework.web.bind.annotation.Mapping;
 
 
 @Mapper(componentModel = "spring")
 public interface SeatlInventoryMapper {
 
 
-    SeatInventoryDTO toDTO(SeatInventory seatInventory);
+    @Mapping(target = "flightNumber", source = "flight")
+    @Mapping(target = "seatInventoryId", source = "id")
+    SeatInventory toEntity(SeatInventoryDTO.@Valid seatInventoryResponse createRequest);
 
+    @Mapping(target = "flightNumber", source = "flight")
+    @Mapping(target = "seatInventoryId", source = "id")
+    SeatInventoryDTO.seatInventoryResponse toDTO(SeatInventory entity);
 
-    SeatInventory toEntity(SeatInventoryDTO.seatInventoryCreateRequest createRequest);
+    default String mapFlightToNumber(Flight flight) {
+        if (flight == null) {
+            return null;
+        }
+        return flight.getNumber();
+    }
 
-    SeatInventoryDTO.seatInventoryDtoResponse toResponse(PassengerProfile profile);
-    @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    void updateEntityFromDTO(SeatInventoryDTO seatInventoryDTO, @MappingTarget SeatInventory seatInventory);
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "flight", ignore = true) // El servicio se encarga de flight
+    void updateEntity(SeatInventoryDTO.seatInventoryUpdateRequest updateRequest, @MappingTarget SeatInventory entity);
+
 
 
 }

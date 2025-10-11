@@ -1,18 +1,21 @@
 package com.unimag.service;
 
+import com.unimag.DTO.SeatInventoryDTO;
 import com.unimag.DTO.SeatInventoryDTO.*;
-import com.unimag.entidades.Flight;
 import com.unimag.entidades.SeatInventory;
+import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
-import java.util.List;
+
 
 public interface SeatIventoryService {
 
-    seatInventoryDtoResponse create(Flight flight, seatInventoryCreateRequest inventoryCreateRequest);
-    seatInventoryDtoResponse find(Long id);
+    seatInventoryResponse create(@Valid seatInventoryResponse inventoryCreateRequest);
+    seatInventoryResponse get(Long id);
     SeatInventory findSeatInventoryObject(Long id);
-    seatInventoryDtoResponse update(Long id, seatInventoryUpdateRequest updateRequest);
-    seatInventoryDtoResponse update(SeatInventory entity,seatInventoryUpdateRequest updateRequest);
-    List<seatInventoryDtoResponse> findAll();
+    SeatInventoryDTO.seatInventoryResponse update(Long id, @Valid seatInventoryRequest updateRequest);
+    seatInventoryResponse update(SeatInventory entity,seatInventoryUpdateRequest updateRequest);
+    Page<seatInventoryResponse> list(Pageable pageable);
     void delete(Long id);
 }

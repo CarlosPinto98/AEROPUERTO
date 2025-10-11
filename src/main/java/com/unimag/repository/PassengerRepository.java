@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+
 import java.util.Optional;
 
 public interface PassengerRepository extends JpaRepository<Passenger, Long> {
@@ -25,6 +26,5 @@ public interface PassengerRepository extends JpaRepository<Passenger, Long> {
             "WHERE LOWER(p.email) = LOWER(:email)")
 
     Optional<Passenger> indPassengerByEmailIgnoreCaseJPQL(@Param("email") String email);
-
 
 }

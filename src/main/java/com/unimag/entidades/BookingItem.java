@@ -33,10 +33,4 @@ public class BookingItem {
     @JoinColumn(name = "flightId")
     private Flight flight;
 
-
-
-
-
-
-
 }

@@ -1,19 +1,19 @@
 package com.unimag.service;
 
-
 import com.unimag.DTO.PassengerDTO.*;
 
-import com.unimag.entidades.Passenger;
+import com.unimag.mappers.PassengerProfileMapper;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+//@Mapper(componentModel = "spring", uses = {PassengerProfileMapper.class})
 public interface PassengerService {
 
-    passengerResponse create(passengerCreateRequest passengerCreate);
-    passengerResponse update(Long id, passengerCreateRequest passenger);
-    passengerResponse delete(Long id);
+    static passengerResponse create(passengerCreateRequest passengerCreate);
+    passengerResponse update(Long id, passengerUpdateRequest updateRequest);
+    void delete(Long id);
     Page<passengerResponse> list(Pageable pageable);
-    passengerResponse getByEmail(String email);
     passengerResponse get(Long id);
-
+    passengerResponse getByEmail(String email);
 }

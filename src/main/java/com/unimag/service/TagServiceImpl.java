@@ -5,53 +5,61 @@ import com.unimag.entidades.Tag;
 import com.unimag.exception.NotFoundException;
 import com.unimag.mappers.TagMapper;
 import com.unimag.repository.TagRepository;
+import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.stream.Collectors;
+
 
 
 
 @Service
-@RequiredArgsConstructor
 @Transactional
+@RequiredArgsConstructor
 
 public class TagServiceImpl implements TagService {
 
-    private final TagRepository repository;
+    private final TagMapper tagMapper;
+    private final TagRepository tagRepository;
 
     @Override
-    public tagResponse create(TtagCreateRequest request) {
-        Tag tagSave  = repository.save(TagMapper.toEntity(request));
-        return TagMapper.toResponse(tagSave);
+    public tagResponse create(tagCreateRequest createRequest) {
+        Tag tagSave  = tagMapper.toEntity(createRequest);
+        return tagMapper.toDTO(tagSave);
     }
 
     @Override
     public tagResponse get(Long id) {
-        return repository.findById(id)
-                .map(TagMapper::toResponse)
-                .orElseThrow( () -> new NotFoundException("Tag %d not found".formatted(id)));
+        return tagMapper.toDTO(findById(id));
     }
 
     @Override
     public List<tagResponse> List() {
-        return repository.findAll()
-                .stream().map(TagMapper::toResponse)
-                .collect(Collectors.toList());
+        var tags = tagRepository.findAll();
+        return tags.stream().map(tagMapper::toDTO).toList();
     }
 
     @Override
-    public tagResponse update(Long id, tagUpdateRequest request) {
-        var u = repository.findById(id).orElseThrow( () -> new NotFoundException("Tag %d not found".formatted(id)));
-
-        TagMapper.path(u, request);
-        return TagMapper.toResponse(u);
+    public tagResponse update(Long id, tagUpdateRequest updateRequest) {
+        var tag = tagRepository.findById(id).orElseThrow( () -> new NotFoundException("Tag %d not found".formatted(id)));
+        tagMapper.updateRequest(updateRequest,tag);
+        return tagMapper.toDTO(tag);
     }
 
     @Override
     public void delete(Long id) {
-        repository.deleteById(id);
+        TagRepository.deleteById(id);
+    }
+
+    @Override
+    public Tag findById(Long id) {
+        return tagRepository.findById(id).orElseThrow(() -> new EntityNotFoundException("Tag no encontrado"));
+    }
+
+    @Override
+    public Tag findTagByName(String name) {
+        return tagRepository.findTagByNameIgnoreCase(name).orElseThrow(() -> new EntityNotFoundException("Tag no encontrado"));
     }
 }
